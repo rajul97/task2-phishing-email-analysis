@@ -1,6 +1,6 @@
-# Phishing Email Analysis: PayPal Impersonation
+# Phishing email analysis: PayPal impersonation
 
-**A SOC-style investigation of a suspicious "account suspension" email: header authentication, sender infrastructure, content red flags, verdict and response actions.**
+A SOC-style investigation of a suspicious "account suspension" email: header authentication, sender infrastructure, content red flags, verdict and response actions.
 
 ![Email Security](https://img.shields.io/badge/Focus-Email_Security-ea4335?style=flat-square)
 ![SPF DKIM DMARC](https://img.shields.io/badge/Checked-SPF_%7C_DKIM_%7C_DMARC-1f6feb?style=flat-square)
@@ -10,13 +10,13 @@
 
 ## Verdict
 
-> **Malicious: credential-phishing attempt impersonating PayPal.** Recommended action: block sender domain, purge from mailboxes, report to the brand, notify users.
+> Malicious: credential-phishing attempt impersonating PayPal. Recommended action: block sender domain, purge from mailboxes, report to the brand, notify users.
 
 | | |
 |---|---|
-| **Files** | [`phishing_email.txt`](phishing_email.txt) (body) · [`email_headers.txt`](email_headers.txt) (headers) |
-| **Tools** | MXToolbox Email Header Analyzer, manual header review, safe link inspection (hover, no clicks) |
-| **Technique** | [T1566.002 Phishing: Spearphishing Link](https://attack.mitre.org/techniques/T1566/002/) |
+| Files | [`phishing_email.txt`](phishing_email.txt) (body) · [`email_headers.txt`](email_headers.txt) (headers) |
+| Tools | MXToolbox Email Header Analyzer, manual header review, safe link inspection (hover, no clicks) |
+| Technique | [T1566.002 Phishing: Spearphishing Link](https://attack.mitre.org/techniques/T1566/002/) |
 
 ## 1. Header analysis
 
@@ -30,10 +30,10 @@ Subject: Urgent Action Required: Account Suspension Notice
 
 | Field | Observation | Meaning |
 |---|---|---|
-| SPF | **fail** | Sending IP 197.210.45.123 is not authorised for the domain |
-| DKIM | **fail** | No valid signature; content could be forged or altered |
-| DMARC | **fail** | Message fails the domain's alignment policy |
-| From / Return-Path | `paypa1.com` (digit **1** instead of letter **l**) | Typosquatted look-alike domain |
+| SPF | fail | Sending IP 197.210.45.123 is not authorised for the domain |
+| DKIM | fail | No valid signature; content could be forged or altered |
+| DMARC | fail | Message fails the domain's alignment policy |
+| From / Return-Path | `paypa1.com` (digit 1 instead of letter l) | Typosquatted look-alike domain |
 | HELO | `mail.secure-paypa1.com`, host "unknown" | No reverse DNS; not PayPal infrastructure |
 | Origin | 197.210.45.123, geolocated outside PayPal's mail network | Geographic and infrastructure mismatch |
 
@@ -72,4 +72,4 @@ Subject: Urgent Action Required: Account Suspension Notice
 
 ---
 
-**[Rajul Gupta](https://github.com/rajul97)** · Cyber Security Internship task, August 2025
+[Rajul Gupta](https://github.com/rajul97) · Cyber Security Internship task, August 2025
